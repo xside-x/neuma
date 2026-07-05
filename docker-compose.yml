@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: mydb
     ports:
-      - 5432:5432
+      - "5432:5432"
     volumes:
       - neuma.postgres:/var/lib/postgresql/data
 
@@ -29,7 +29,7 @@ services:
       PGADMIN_DEFAULT_PASSWORD: admin
       PGADMIN_CONFIG_SERVER_MODE: "False"
     ports:
-      - 8082:80
+      - "8082:80"
     depends_on:
       - neuma.postgres
     networks:

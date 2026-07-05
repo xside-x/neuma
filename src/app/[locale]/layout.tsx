@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { getHTMLTextDir, getIntlayer, getMultilingualUrls } from "intlayer";
 import type { Metadata } from "next";
 import type { LocalPromiseParams } from "next-intlayer";
+import { ThemeProvider } from "@/components/theme-provider"
 
 export { generateStaticParams } from "next-intlayer";
 
@@ -30,7 +31,14 @@ const LocaleLayout: NextLayoutIntlayer = async ({ children, params }) => {
     <html lang={locale} dir={getHTMLTextDir(locale)} suppressHydrationWarning>
       <body className={inter.className} suppressHydrationWarning>
         <IntlayerClientProvider locale={locale}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
           {children}
+          </ThemeProvider>
         </IntlayerClientProvider>
       </body>
     </html>
